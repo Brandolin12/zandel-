@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Zafiro Estelar | Poema & Acróstico de Amor</title>
+    <!-- Google Fonts: Elegancia refinada -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (iconos profesionales) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 40%, #0B1026, #02040F);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        /* fondo de estrellas animado */
+        .stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* tarjeta principal premium */
+        .masterwork {
+            max-width: 980px;
+            width: 100%;
+            background: rgba(12, 18, 38, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(140, 180, 255, 0.35);
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(210, 190, 150, 0.15) inset, 0 0 40px rgba(70, 120, 220, 0.2);
+            padding: 2.8rem 2.4rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* marco decorativo sutil */
+        .masterwork::before {
+            content: "⚜️";
+            position: absolute;
+            top: -18px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.35;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .masterwork::after {
+            content: "⚜️";
+            position: absolute;
+            bottom: -18px;
+            right: -10px;
+            font-size: 2rem;
+            opacity: 0.35;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        /* encabezado con joya */
+        .header-gem {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .gem-animated {
+            font-size: 3.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px #5f8eff);
+            animation: floatGem 3s infinite ease-in-out;
+        }
+        @keyframes floatGem {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #F5EFE0, #D9E6FF, #B8D0FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+        .poetic-sub {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: #AAC3FF;
+            border-top: 1px solid rgba(170, 195, 255, 0.4);
+            display: inline-block;
+            padding-top: 8px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        /* poema principal estilo cálido */
+        .poem-main {
+            margin: 2rem 0 1.5rem;
+            text-align: left;
+        }
+        .verse {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 1.65;
+            color: #F3EFE6;
+            margin-bottom: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            padding-left: 1rem;
+            border-left: 3px solid rgba(110, 170, 255, 0.6);
+            transition: all 0.2s;
+        }
+        .verse i {
+            color: #FFCF8A;
+            margin-right: 10px;
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+
+        /* SECCIÓN ACROSTICO - Diseño refinado */
+        .acrostic-section {
+            margin: 2.5rem 0 1.8rem;
+            background: rgba(20, 28, 55, 0.6);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid rgba(200, 180, 130, 0.25);
+            backdrop-filter: blur(4px);
+        }
+        .acrostic-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #FFE2B5;
+            margin-bottom: 1.2rem;
+            letter-spacing: 2px;
+        }
+        .acrostic-title i {
+            margin: 0 8px;
+            color: #FFB347;
+            font-size: 1.3rem;
+        }
+        .acrostic-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .acrostic-letter {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            min-width: 180px;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.25s;
+            border-left: 3px solid #E4B363;
+        }
+        .letter-cap {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            color: #FFD966;
+            text-shadow: 0 0 4px #aa7c3a;
+            display: inline-block;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+        .letter-phrase {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #E9E2D0;
+            vertical-align: middle;
+            letter-spacing: 0.3px;
+        }
+        .acrostic-letter:hover {
+            background: rgba(80, 110, 180, 0.4);
+            transform: translateX(5px);
+            border-left-color: #FFB347;
+        }
+
+        /* firma y datos */
+        .signature-elegant {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(130, 170, 250, 0.4);
+            padding-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #BFD3FF;
+        }
+        .sig-item i {
+            margin-right: 6px;
+            color: #F5BC6E;
+        }
+        .click-badge {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 400;
+            transition: 0.2s;
+        }
+        .click-badge i {
+            animation: gentlePulse 1.2s infinite;
+            margin-right: 5px;
+        }
+        @keyframes gentlePulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; color: #ff6b8b; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* corazones flotantes */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px #ff4d6d);
+            animation: floatHeartUp 1.3s ease-out forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes floatHeartUp {
+            0% {
+                transform: translateY(0) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(-25px) scale(1.1) rotate(10deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-130px) scale(0.7) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            .masterwork { padding: 1.8rem; }
+            .verse { font-size: 1.2rem; }
+            h1 { font-size: 2.2rem; }
+            .acrostic-letter { min-width: 100%; }
+            .acrostic-grid { flex-direction: column; align-items: stretch; }
+            .signature-elegant { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- fondo estrellado interactivo profesional -->
+<canvas id="starCanvas" class="stars-canvas"></canvas>
+
+<div class="masterwork">
+    <div class="header-gem">
+        <div class="gem-animated">💎✨</div>
+        <h1>Zafiro que brilla en mi cielo estrellado</h1>
+        <div class="poetic-sub">✦ POEMA DE AMOR PROFUNDO ✦</div>
+    </div>
+
+    <div class="poem-main">
+        <div class="verse"><i>✦</i> Zafiro que brilla en mi cielo estrellado,</div>
+        <div class="verse"><i>✦</i> Anhelo constante de estar a tu lado,</div>
+        <div class="verse"><i>✦</i> Navego en tus besos, mi puerto y mi calma,</div>
+        <div class="verse"><i>✦</i> Dulzura que llega hasta el fondo del alma,</div>
+        <div class="verse"><i>✦</i> Eres el sueño que lo tuve.</div>
+        <div class="verse"><i>✦</i> Luz de una llama .</div>
+        <div class="verse" style="margin-top: 0.8rem;"><i>✧</i> Suspiro tu nombre en cada momento,</div>
+        <div class="verse"><i>✧</i> Hallando en tus brazos mi mejor sustento,</div>
+        <div class="verse"><i>✧</i> Unidos por hilos de un tierno destino,</div>
+        <div class="verse"><i>✧</i> Llenas de flores todo mi camino,</div>
+        <div class="verse"><i>✧</i> Leal es el fuego que por ti yo siento,</div>
+        <div class="verse"><i>✧</i> Y en cada latido, eres mi pensamiento.</div>
+    </div>
+
+    <!-- ACROSTICO DE AMOR (no eterno, centrado en el presente) -->
+    <div class="acrostic-section">
+        <div class="acrostic-title">
+            <i class="fas fa-heart"></i> Acróstico de Amor <i class="fas fa-feather"></i>
+        </div>
+        <div class="acrostic-grid">
+            <div class="acrostic-letter"><span class="letter-cap">A</span><span class="letter-phrase">Amanece contigo mi universo interior</span></div>
+            <div class="acrostic-letter"><span class="letter-cap">M</span><span class="letter-phrase">Miel de tus palabras, fuego y candor</span></div>
+            <div class="acrostic-letter"><span class="letter-cap">O</span><span class="letter-phrase">Ofrenda sincera de mi sentir más puro</span></div>
+            <div class="acrostic-letter"><span class="letter-cap">R</span><span class="letter-phrase">Razón que despierta cada amanecer seguro</span></div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; font-style: italic; color: #CBBF9A;">
+            “Amor que habita en gestos, latidos y presencia”
+        </div>
+    </div>
+
+    <div class="signature-elegant">
+        <div class="sig-item"><i class="fas fa-gem"></i> Esencia de zafiro</div>
+        <div class="sig-item"><i class="fas fa-feather-alt"></i> Poesía del alma</div>
+        <div class="click-badge"><i class="fas fa-heart"></i> Haz clic / toca — brotan corazones <i class="fas fa-heart"></i></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ------------------------------
+        // FONDO DE ESTRELLAS CON CANVAS PROFESIONAL
+        // ------------------------------
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        const STAR_COUNT = 220;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < STAR_COUNT; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.2 + 0.8,
+                    alpha: Math.random() * 0.6 + 0.2,
+                    speed: 0.02 + Math.random() * 0.03,
+                    offset: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function drawStars() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#02040F';
+            ctx.fillRect(0, 0, width, height);
+            
+            for (let star of stars) {
+                // ligero brillo variable
+                const twinkle = Math.sin(Date.now() * star.speed + star.offset) * 0.2 + 0.6;
+                const opacity = Math.min(star.alpha * twinkle, 0.9);
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 240, 200, ${opacity})`;
+                ctx.fill();
+                // destellos ocasionales
+                if (star.radius > 1.5 && twinkle > 0.85) {
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = '#FFE4B5';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+        resizeCanvas();
+        drawStars();
+
+        // ------------------------------
+        // GENERADOR DE CORAZONES AL CLICK (BURST PROFESIONAL)
+        // ------------------------------
+        function createHeartAt(x, y, customEmoji = null) {
+            const heartSet = ['❤️', '💖', '💗', '💓', '💕', '💞', '💘', '❤️‍🔥', '🧡', '💝', '💎❤️', '✨❤️'];
+            const symbol = customEmoji || heartSet[Math.floor(Math.random() * heartSet.length)];
+            const heartDiv = document.createElement('div');
+            heartDiv.className = 'floating-heart';
+            const size = Math.floor(Math.random() * 28 + 20); // 20-48px
+            heartDiv.style.fontSize = size + 'px';
+            heartDiv.style.left = (x - size/2) + 'px';
+            heartDiv.style.top = (y - size/2) + 'px';
+            heartDiv.innerHTML = symbol;
+            const rotateVal = (Math.random() - 0.5) * 35;
+            heartDiv.style.transform = `rotate(${rotateVal}deg)`;
+            document.body.appendChild(heartDiv);
+            setTimeout(() => {
+                if (heartDiv && heartDiv.parentNode) heartDiv.remove();
+            }, 1300);
+        }
+
+        function burstHeartsFromEvent(e) {
+            let clientX, clientY;
+            if (e.touches) {
+                // soporte táctil
+                const touch = e.touches[0];
+                clientX = touch.clientX;
+                clientY = touch.clientY;
+                // No prevenimos el scroll para mantener experiencia fluida
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            // número variable de corazones: entre 3 y 7 para sensación rica
+            let heartCount = Math.floor(Math.random() * 6) + 3; // 3-8
+            // si es click con tecla especial o simplemente más romántico
+            if ((e.ctrlKey) || (Math.random() > 0.7)) heartCount += 2;
+            for (let i = 0; i < heartCount; i++) {
+                const offsetX = (Math.random() - 0.5) * 48;
+                const offsetY = (Math.random() - 0.5) * 48;
+                createHeartAt(clientX + offsetX, clientY + offsetY);
+            }
+        }
+
+        // eventos globales
+        document.addEventListener('click', (e) => {
+            burstHeartsFromEvent(e);
+        });
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches) {
+                burstHeartsFromEvent(e);
+                // no se hace preventDefault para permitir scroll
+            }
+        }, { passive: false }); // passive false para permitir llamada pero no bloquea
+
+        // Bienvenida sutil: 4 corazones al cargar
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const midX = window.innerWidth / 2;
+                const midY = window.innerHeight / 2;
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        createHeartAt(midX + (Math.random() - 0.5) * 100, midY + (Math.random() - 0.5) * 80);
+                    }, i * 70);
+                }
+            }, 400);
+        });
+
+        // ------------------------------
+        // EFECTOS DE LUZ EN LOS VERSOS (mejora interactiva profesional)
+        // ------------------------------
+        const verses = document.querySelectorAll('.verse');
+        verses.forEach(verse => {
+            verse.addEventListener('mouseenter', () => {
+                verse.style.borderLeftColor = '#FFB55A';
+                verse.style.textShadow = '0 0 6px rgba(255,200,100,0.5)';
+                verse.style.transition = '0.2s';
+            });
+            verse.addEventListener('mouseleave', () => {
+                verse.style.borderLeftColor = 'rgba(110, 170, 255, 0.6)';
+                verse.style.textShadow = 'none';
+            });
+        });
+
+        // Efecto hover en cada letra del acróstico
+        const acroItems = document.querySelectorAll('.acrostic-letter');
+        acroItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.background = 'rgba(110, 140, 210, 0.5)';
+                item.style.transform = 'scale(1.01) translateX(4px)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.background = 'rgba(0, 0, 0, 0.4)';
+                item.style.transform = 'none';
+            });
+        });
+
+        // Brillo sutil en el título
+        const titleGem = document.querySelector('.gem-animated');
+        if(titleGem) {
+            setInterval(() => {
+                titleGem.style.filter = 'drop-shadow(0 0 12px #9bbaff)';
+                setTimeout(() => {
+                    if(titleGem) titleGem.style.filter = 'drop-shadow(0 0 6px #5f8eff)';
+                }, 400);
+            }, 2200);
+        }
+    })();
+</script>
+</body>
+</html>
